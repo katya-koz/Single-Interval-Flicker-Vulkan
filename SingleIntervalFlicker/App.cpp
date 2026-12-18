@@ -432,10 +432,10 @@ void App::recordResponse(int key) {
 
     // translate viewing mode into name data
     switch (m_config.trials[m_trialIndex].viewingMode) {
-    case 0:  result.viewingMode = "Stereo"; break;
-    case 1:  result.viewingMode = "Mono Left";   break;
-    case 2:  result.viewingMode = "Mono Right";  break;
-    default: result.viewingMode = "N/A";    break;
+        case 0:  result.viewingMode = "Stereo"; break;
+        case 1:  result.viewingMode = "Mono Left"; break;
+        case 2:  result.viewingMode = "Mono Right"; break;
+        default: result.viewingMode = "N/A"; break;
     }
 
     // if this is in single interval mode, need to flip the answer since it is left/right

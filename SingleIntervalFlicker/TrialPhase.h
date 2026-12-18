@@ -6,7 +6,8 @@ enum class TrialPhase {
     ShowFlickerImage,          // 3     fullscreen TEX_DEC_L/R — this interval holds the degraded stim. overlay original on flicker times
     WaitForResponse,           // 4     TEX_WAIT_L / TEX_WAIT_R
     Done,                      // 5
-    ShowSideBySideImages,  // TEX_ORIG_L/R, plus optional degraded overlay
+    DriftCheck,                // 6
+    ShowSideBySideImages,      // TEX_ORIG_L/R, plus optional degraded overlay
     Blank                      // clear to black, fixationPoint only
 };
 
@@ -24,6 +25,8 @@ inline const char* stageToString(TrialPhase s)
             return "Flicker Stimulus";
         case TrialPhase::WaitForResponse:
             return "Waiting for Response";
+        case TrialPhase::DriftCheck:
+            return "Drift Check";
         case TrialPhase::Done:
             return "Done";
         case TrialPhase::Blank:
