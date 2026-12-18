@@ -315,30 +315,19 @@ bool EyeTracker::gazeWithinError(double maxPixelMeanPosition, double maxPixelSpr
     const double meanDist = std::hypot(midMean.x - fixMidX, midMean.y - fixMidY); //distance from midpoint mean of eyes to midpoint of fixation across l/r
     const bool distOk = meanDist < maxPixelMeanPosition;
 
-    // condition 3: no sample may deviate from its eye's mean by maxPixelSpread or more
-    // this enforces that all samples are within the maxPixelSpread value of the mean value
+    // condition 3: enforce maximum standard deviation allowed per eye via maxPixelSpread.
     const Dispersion left = dispersionOf(leftPts);
     const Dispersion right = dispersionOf(rightPts);
-    const bool leftOk = left.maxDev < maxPixelSpread;
-    const bool rightOk = right.maxDev < maxPixelSpread;
-
+    const bool leftOk = left.sd < maxPixelSpread;
+    const bool rightOk = right.sd < maxPixelSpread;
     const bool pass = distOk && leftOk && rightOk;
 
+    // OLD condition 3:no sample may deviate from its eye's mean by maxPixelSpread or more
+    // this enforces that all samples are within the maxPixelSpread value of the mean value
 
+    //const bool leftOk = left.maxDev < maxPixelSpread;
+    //const bool rightOk = right.maxDev < maxPixelSpread;
 
-
-
-
-    //log(std::format(
-    //    "{} | n={} | midMean=({:.1f}, {:.1f}) fixMid=({:.1f}, {:.1f}) | "
-    //    "dist={:.1f} / max {:.1f} [{}] | "
-    //    "L: maxDev={:.1f} sd={:.1f} [{}] | R: maxDev={:.1f} sd={:.1f} [{}] | maxSpread={:.1f}",
-    //    pass ? "PASS" : "FAIL", totalSamplesInWindow,
-    //    midMean.x, midMean.y, fixMidX, fixMidY,
-    //    meanDist, maxPixelMeanPosition, distOk ? "ok" : "TOO FAR",
-    //    left.maxDev, left.sd, leftOk ? "ok" : "OUTLIER",
-    //    right.maxDev, right.sd, rightOk ? "ok" : "OUTLIER",
-    //    maxPixelSpread));
 
     if (fixationStats != nullptr)
     {
@@ -353,8 +342,9 @@ bool EyeTracker::gazeWithinError(double maxPixelMeanPosition, double maxPixelSpr
         {
             fixation->meanDistance = meanDist;
 
-            fixation->spread.L = left.maxDev;
-            fixation->spread.R = right.maxDev;
+            // log the standard deviation
+            fixation->spread.L = left.sd;
+            fixation->spread.R = right.sd;
         }
     }
 
