@@ -110,7 +110,7 @@ Left monitor                  Right monitor
 - During the fixation period, poll fixation status on every game loop (~10 ms), using the most recent ⌊samplingRateHz × fixationTimeMs / 1000⌋ samples.
 - When eye tracking is enabled and the system is in the fixation period, all of the following conditions must be satisfied for the fixation window to proceed:
   1. Sample validity: All samples in the fixation window must be valid.
-  2. Gaze spread: No gaze point for either eye may fall outside the accepted Spread threshold.
+  2. Gaze spread: Samples are within maximum allowable standard deviation (Max Spread), per eye.
   3. Mean position drift: Calculate the mean gaze position for each eye across all samples, then calculate the midpoint between the two means. This midpoint must be within the maximum allowed mean position drift of the fixation target.
 
 ---
